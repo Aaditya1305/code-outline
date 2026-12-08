@@ -27,3 +27,19 @@ python code_outline.py --self-test                # 자가검사
 
 ## 라이선스
 MIT
+
+## English
+
+`code-outline` gives AI coding agents a file outline, then the source of only the symbol they need. This can save context compared with sending entire files. It uses only the Python standard library and currently outlines `.py`, `.js`, `.ts`, and `.html` files. Call relationships are available for Python files.
+
+```bash
+python code_outline.py app.py                     # Outline: functions, classes, first docstring line, line numbers
+python code_outline.py app.py --json              # Machine-readable outline
+python code_outline.py app.py --symbol main       # Numbered source lines for a function or class
+python code_outline.py app.py --symbol Foo.bar    # Numbered source lines for a method
+python code_outline.py src/ --callers save        # Python calls and references to a name
+python code_outline.py app.py --callees main      # Names called from a Python function
+python code_outline.py --self-test                # Run the built-in self-test
+```
+
+Issues and pull requests are welcome. Please include self-test cases when adding language support. Licensed under MIT.
